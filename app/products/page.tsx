@@ -14,14 +14,14 @@ interface PageProps {
   searchParams?: Promise<{ category?: string }>;
 }
 
-export default async function ProductsPage({ searchParams }: PageProps) {
+export default function ProductsPage({ searchParams }: PageProps) {
   // TODO (Übung 2): Asynchroner Server Component Datenabruf:
   // const products = await fetchProducts("Alle");
   //
   // TODO (Übung 3): Kategorie aus searchParams dynamisch an fetchProducts übergeben:
   // const { category } = (await searchParams) || {};
   // const products = await fetchProducts(category as any || "Alle");
-  const products: any[] = [];
+
 
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
@@ -39,13 +39,8 @@ export default async function ProductsPage({ searchParams }: PageProps) {
         {/* TODO (Übung 3): Client Boundary - CategoryFilter einbinden */}
       </Box>
 
-      {/* TODO (Übung 2): products mappen und mit ProductCard im MUI Grid rendern */}
       <Grid container spacing={3}>
-        {products.map((product) => (
-          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={product.id}>
-            <ProductCard product={product} />
-          </Grid>
-        ))}
+      {/* TODO (Übung 2): products mappen und mit ProductCard im MUI Grid rendern */}
       </Grid>
     </Container>
   );

@@ -59,7 +59,7 @@ In den vorigen Modulen wurden die Produkte clientseitig via TanStack Query gelad
 1. Untersuche `src/features/products/api/productsApi.ts`. Die Funktion `fetchProducts(category)` liefert die 5 bekannten Produkte (Espresso-Tastatur, Debugging-Bohnen etc.).
 2. Mache `app/products/page.tsx` zu einer `async function ProductsPage()`.
 3. Rufe `const products = await fetchProducts("Alle");` direkt im Komponentenkörper ab und rendere die Produkte mit der MUI `ProductCard`.
-4. Erstelle im selben Ordner `loading.tsx` mit MUI `<Skeleton />` Platzhaltern.
+4. Erstelle im selben Ordner `loading.tsx` mit passenden MUI `<Skeleton />` Platzhaltern für die Ladezeit der Produkte.
 
 #### Vorlage
 ```tsx
@@ -69,6 +69,7 @@ import { ProductCard } from "@/src/features/products/components/ProductCard";
 import { Container, Grid, Typography } from "@mui/material";
 
 export default async function ProductsPage() {
+  // Hier der simulierte API Aufruf:
   const products = await fetchProducts("Alle");
 
   return (
@@ -77,11 +78,7 @@ export default async function ProductsPage() {
         Fundstücke im Shop
       </Typography>
       <Grid container spacing={3}>
-        {products.map((p) => (
-          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={p.id}>
-            <ProductCard product={p} />
-          </Grid>
-        ))}
+          {/* hier die products mappen und mit ProductCard rendern */}
       </Grid>
     </Container>
   );
