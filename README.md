@@ -51,6 +51,7 @@ fi-react-part8/
 │       ├── CategoryFilter.tsx         # [Übung 3] Interaktive Filterleiste mit URL Search Params ("use client")
 │       └── [id]/
 │           ├── page.tsx               # [Übung 5] Dynamische Detailseite mit SSG & Open Graph
+│           ├── loading.tsx            # Streaming Skeleton UI für Produktdetails
 │           ├── AddToCartButton.tsx    # Client Component Button ("+ Warenkorb")
 │           └── ReviewSection.tsx      # Formular für Server-Action-Reviews
 │
