@@ -221,8 +221,8 @@ Kunden sollen auf der Produktseite Erfahrungsberichte abgeben können. Anstatt e
 
 #### Aufgaben
 1. Erstelle `app/actions/productActions.ts` mit `"use server";`.
-2. Implementiere `addReviewAction(formData: FormData): Promise<void>`.
-3. Speichere das Review via `saveReview(...)`.
+2. Implementiere `addReviewAction(formData: FormData): Promise<void>`. Diese Methode wird dann in der `ReviewSection.tsx` beim abschicken des Formulars aufgerufen.
+3. Speichere das Review via `saveReview(...)` aus der `productsApi.ts`.
 4. Rufe `revalidatePath("/products/" + productId)` auf, damit Next.js die Detailseite serverseitig aktualisiert.
 
 #### Vorlage
@@ -234,20 +234,6 @@ import { revalidatePath } from "next/cache";
 import { saveReview } from "@/src/features/products/api/productsApi";
 
 export async function addReviewAction(formData: FormData): Promise<void> {
-  const productId = Number(formData.get("productId"));
-  const author = formData.get("author") as string;
-  const rating = Number(formData.get("rating"));
-  const comment = formData.get("comment") as string;
 
-  await saveReview({
-    id: `rev-${Date.now()}`,
-    productId,
-    author,
-    rating,
-    comment,
-    date: new Date().toLocaleDateString("de-DE"),
-  });
-
-  revalidatePath(`/products/${productId}`);
 }
 ```
