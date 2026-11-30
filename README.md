@@ -31,6 +31,25 @@ Beim Build-Prozess (`npm run build`) sieht man in der Next.js CLI die Symbole:
 
 ---
 
+## 🧪 Übungsübersicht & Datei-Zuordnung
+
+Die Aufgaben aus `🧪 React 08 - SSR, SSG & Next.js - Übungen.md` verteilen sich wie folgt auf die Projektdateien.
+
+> **Branches:**
+> - `main`: Ausgangszustand für Teilnehmer mit `// TODO (Übung X)` Markierungen
+> - `solution`: Vollständig implementierte Musterlösungen
+
+| Übung | Thema & enthaltene Elemente | Relevante Dateien |
+| :--- | :--- | :--- |
+| **Übung 1** | **Layout & Statische About-Page mit SEO-Metadata**<br>• Statisches `metadata`-Objekt (`title`, `description`)<br>• Server Component `AboutPage` mit MUI `Container`, `Typography`, `Paper`<br>• Leitmotiv & 3 Säulen (Hardware, Kaffee, Next.js Power)<br>• Navigation Link auf `/about` | • `app/about/page.tsx`<br>• `src/shared/components/Navbar.tsx` |
+| **Übung 2** | **Asynchroner Server Component Datenabruf & Streaming**<br>• Direkter serverseitiger Datenabruf (`await fetchProducts("Alle")`)<br>• Dynamisches Rendering der `ProductCard`-Komponenten im MUI `Grid`<br>• Streaming Skeleton UI (`loading.tsx`) mit MUI `<Skeleton />` | • `app/products/page.tsx`<br>• `app/products/loading.tsx`<br>• `src/features/products/api/productsApi.ts` |
+| **Übung 3** | **Client Boundary – Interaktiver Kategorie-Filter**<br>• Client Component (`"use client"`) mit MUI `ToggleButtonGroup`<br>• `useRouter()` und `useSearchParams()` für Query Params (`?category=...`)<br>• Übergabe der gewählten Kategorie an `fetchProducts(category)` via `searchParams`-Page-Prop | • `app/products/CategoryFilter.tsx`<br>• `app/products/page.tsx` |
+| **Übung 4** | **Hydration-Safe Zustand Cart**<br>• Einbindung des Zustand Stores `useCartStore` & `calculateCart`<br>• Verhinderung von React Hydration Mismatches via `mounted`-State im `useEffect`<br>• Fallback `badgeContent={0}` vor Client-Mounting | • `src/features/cart/components/CartBadge.tsx`<br>• `src/features/cart/store/cartStore.ts` |
+| **Übung 5** | **Dynamische Detailseite mit SSG & Open Graph**<br>• Statische Seitengenerierung mit `generateStaticParams()` für IDs 1–5<br>• Dynamische SEO & Social-Media-Tags via `generateMetadata({ params })`<br>• Abfangen ungültiger IDs mittels `notFound()` aus `next/navigation` | • `app/products/[id]/page.tsx` |
+| **Übung 6** | **Server Action mit Cache Revalidation**<br>• Server Action `addReviewAction(formData)` mit `"use server"`<br>• Direkte Bindung im Formular (`action={addReviewAction}`)<br>• Serverseitige Cache-Invalidierung via `revalidatePath("/products/" + id)` | • `app/actions/productActions.ts`<br>• `app/products/[id]/ReviewSection.tsx` |
+
+---
+
 ## ☕ Gezeigte Architektur & Features
 
 | Konzept | Datei | Erklärung |
