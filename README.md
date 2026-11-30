@@ -31,6 +31,57 @@ Beim Build-Prozess (`npm run build`) sieht man in der Next.js CLI die Symbole:
 
 ---
 
+## 📁 Ordnerstruktur
+
+```text
+fi-react-part8/
+├── app/                               # Next.js App Router Verzeichnis
+│   ├── layout.tsx                     # Root-Layout mit ThemeRegistry & Navbar
+│   ├── page.tsx                       # Startseite (Hero-Banner & Highlights)
+│   ├── globals.css                    # Globale CSS-Styles
+│   ├── about/
+│   │   └── page.tsx                   # [Übung 1] Statische Über-uns-Seite mit SEO-Metadata
+│   ├── actions/
+│   │   └── productActions.ts          # [Übung 6] Server Action für Kunden-Reviews ("use server", revalidatePath)
+│   ├── cart/
+│   │   └── page.tsx                   # Warenkorb-Übersicht (Client Component)
+│   └── products/
+│       ├── page.tsx                   # [Übung 2 & 3] Server Component Datenabruf & Filterung
+│       ├── loading.tsx                # [Übung 2] Streaming Skeleton UI
+│       ├── CategoryFilter.tsx         # [Übung 3] Interaktive Filterleiste mit URL Search Params ("use client")
+│       └── [id]/
+│           ├── page.tsx               # [Übung 5] Dynamische Detailseite mit SSG & Open Graph
+│           ├── AddToCartButton.tsx    # Client Component Button ("+ Warenkorb")
+│           └── ReviewSection.tsx      # Formular für Server-Action-Reviews
+│
+├── src/                               # Fachliche Feature- & Shared-Module (Architektur aus Teil 06/07)
+│   ├── features/
+│   │   ├── cart/
+│   │   │   ├── components/
+│   │   │   │   ├── CartBadge.tsx      # [Übung 4] Hydrationssichere Warenkorb-Badge (MUI + Zustand)
+│   │   │   │   └── CartDrawer.tsx     # Slide-In Warenkorb Drawer
+│   │   │   └── store/
+│   │   │       └── cartStore.ts       # Zustand Store & Warenkorb-Berechnungen
+│   │   └── products/
+│   │       ├── api/
+│   │       │   └── productsApi.ts     # Asynchrone Mock-API für Produkte & Reviews
+│   │       └── components/
+│   │           └── ProductCard.tsx    # MUI Produktkarte ("use client")
+│   └── shared/
+│       ├── components/
+│       │   └── Navbar.tsx             # MUI AppBar & Navigation ("use client")
+│       ├── theme/
+│       │   ├── muiTheme.ts            # MUI Theme Definition (Farben, Typografie)
+│       │   └── ThemeRegistry.tsx      # MUI Next.js Cache & Theme Provider
+│       └── types/
+│           └── product.ts             # TypeScript Typen (Product, Review, Category)
+│
+├── 🧪 React 08 - SSR, SSG & Next.js - Übungen.md # Detaillierte Übungsbeschreibungen
+└── README.md                          # Projektdokumentation & Leitfaden
+```
+
+---
+
 ## 🧪 Übungsübersicht & Datei-Zuordnung
 
 Die Aufgaben aus `🧪 React 08 - SSR, SSG & Next.js - Übungen.md` verteilen sich wie folgt auf die Projektdateien.
