@@ -12,7 +12,7 @@ tags:
 
 # 🧪 Übungen Modul 08: SSR, SSG & Next.js (Pixel & Bohne)
 
-> Alle Übungen führen das bestehende Projekt **Pixel & Bohne** aus Teil 06 (MUI & Architektur) und Teil 07 (Testing) nahtlos in den Next.js App Router über. Wechsle in den Projektordner (`cd demo-projekte/08`), führe `npm install` aus und starte den Server mit `npm run dev`.
+> Alle Übungen führen das bestehende Projekt **Pixel & Bohne** aus Teil 06 (MUI & Architektur) und Teil 07 (Testing) nahtlos in den Next.js App Router über. 
 
 ---
 
