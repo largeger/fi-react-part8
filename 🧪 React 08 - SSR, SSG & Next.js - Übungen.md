@@ -138,7 +138,7 @@ Der vertraute Zustand-Store `useCartStore` aus Modul 06/07 soll auch in Next.js 
 3. Verhindere Hydration-Mismatches durch einen `isMounted`-State, der erst im `useEffect` auf `true` gesetzt wird.
 4. Zeige vor dem Mounten `badgeContent={0}` an.
 
-#### Vorlage
+#### Vorlage / Spoiler
 ```tsx
 // src/features/cart/components/CartBadge.tsx
 "use client";
