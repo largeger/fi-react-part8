@@ -1,0 +1,55 @@
+# Pixel & Bohne – Next.js App Router & Server Components (Demo 08)
+
+Live-Demo-Projekt für **Modul 08: Server-Side Rendering (SSR), Static Site Generation (SSG) & Next.js**.
+
+Das Projekt führt die Kaffeerösterei & Dev-Goodies **Pixel & Bohne** aus den vorigen Trainingsmodulen (Teil 06: MUI & Architektur, Teil 07: Testing) als moderne Next.js-Anwendung fort:
+- **Design & UI:** Material UI (MUI) mit dem etablierten Theme (Slate-800, Cyan-500, Inter) über `@mui/material-nextjs`.
+- **Domain-Modelle:** Produkte 1–5 (`Espresso-Tastatur` ⌨️, `Debugging-Bohnen` ☕, `Meeting-Magnet` 🧲, `Code-Review-Becher` 🥤, `Ergonomischer Kaktus` 🌵) und Kategorien (*Kaffee*, *Schreibtisch*, *Kurioses*).
+- **State-Management:** Etablierter Zustand-Store (`useCartStore`, `calculateCart`, `applyDiscount`), hydrationssicher mit `mounted`-Pattern eingebunden.
+
+---
+
+## 🚀 Schnellstart
+
+```bash
+cd demo-projekte/08
+npm install
+npm run dev
+```
+
+Die Anwendung startet unter: [http://localhost:3000](http://localhost:3000)
+
+### Production Build & SSG Prüfung
+```bash
+npm run build
+npm start
+```
+Beim Build-Prozess (`npm run build`) sieht man in der Next.js CLI die Symbole:
+- `○ (Static)`: Statisch zur Build-Zeit gerendert (Home, About, Cart)
+- `● (SSG)`: Vorberechnete dynamische Routen via `generateStaticParams` (`/products/1` bis `/products/5`)
+- `ƒ (Dynamic)`: Serverseitig dynamisch bei jedem Request berechnet (`/products` mit Kategorie-Filter)
+
+---
+
+## ☕ Gezeigte Architektur & Features
+
+| Konzept | Datei | Erklärung |
+| :--- | :--- | :--- |
+| **Root Layout & ThemeRegistry** | `app/layout.tsx` & `src/shared/theme/ThemeRegistry.tsx` | MUI Emotion Cache Provider & `ThemeProvider` ohne CSS FOUC. |
+| **SEO & Static Metadata** | `app/about/page.tsx` | Statische Seite mit `export const metadata: Metadata` zur Build-Zeit. |
+| **Server Component Fetching** | `app/products/page.tsx` | Direkter serverseitiger Datenabruf (`await fetchProducts(category)`) ohne `useEffect`. |
+| **Streaming & Suspense** | `app/products/loading.tsx` | Automatisches Streaming von MUI Skeleton Cards bei Latenz. |
+| **Client Boundary (Interaktion)** | `app/products/CategoryFilter.tsx` | `"use client"` Komponente mit MUI `ToggleButtonGroup`, die URL Search Params manipuliert. |
+| **Hydration-Safe Zustand Cart** | `src/features/cart/components/CartBadge.tsx` | Zustand-Store `useCartStore`, abgesichert gegen Hydration Mismatches (`mounted`-State). |
+| **SSG & Open Graph Tags** | `app/products/[id]/page.tsx` | `generateStaticParams()` für Pre-Rendering der IDs 1–5 + `generateMetadata()` für Social Previews. |
+| **Server Actions & Revalidation** | `app/actions/productActions.ts` | Serverseitige Mutation via `"use server"` mit `revalidatePath()`. |
+
+---
+
+## 🎓 Leitfaden für Trainer (Live-Coding Flow)
+
+1. **Evolution statt Neuentwicklung:** Den Teilnehmern zeigen, dass ihre bekannten Komponenten, Typen und das MUI-Theme aus Teil 06/07 weiterverwendet werden.
+2. **MUI im Next.js App Router:** Erklären, wie `ThemeRegistry.tsx` mit `AppRouterCacheProvider` dafür sorgt, dass MUI-Styles bereits serverseitig in das HTML gestreamt werden.
+3. **Server vs. Client Components:** Zeigen, dass `console.log()` in `app/products/page.tsx` nur auf dem Server läuft und die Daten serverseitig geladen werden, während `ProductCard.tsx` und `CategoryFilter.tsx` als interaktive Client Components fungieren.
+4. **Hydration Mismatch mit Zustand:** Zeigen, warum der Zustand-Warenkorb im Header mit `isMounted` initialisiert werden muss, um Server/Client-Diskrepanzen zu verhindern.
+5. **SSG & SEO:** `npm run build` ausführen und zeigen, wie Next.js alle 5 Produktseiten als reines, suchmaschinenoptimiertes HTML mit Open-Graph-Metadaten vorberechnet.
