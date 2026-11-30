@@ -191,29 +191,17 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
-  const products = await fetchProducts("Alle");
-  return products.map((p) => ({ id: String(p.id) }));
+  return [];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const { id } = await params;
-  const product = await fetchProductById(Number(id));
-  if (!product) return { title: "Produkt nicht gefunden" };
-
-  return {
-    title: `${product.emoji} ${product.name} | pixel & bohne`,
-    description: product.description,
-    openGraph: {
-      title: product.name,
-      description: product.description,
-    },
-  };
+  return {};
 }
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const product = await fetchProductById(Number(id));
-  if (!product) notFound();
+  // notFound-Check hier!
 
   return (
     <main>
