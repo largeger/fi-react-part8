@@ -181,6 +181,7 @@ Für die 5 Produkte aus `productsApi.ts` soll eine dynamische Detailseite unter 
 2. Implementiere `generateStaticParams()`, um die IDs 1 bis 5 vorzuberechnen.
 3. Implementiere `generateMetadata({ params })` mit Produkttitel, Emoji und Beschreibung.
 4. Fange ungültige IDs mit `notFound()` aus `next/navigation` ab.
+5. Optional: Erstelle eine passende `loading.tsx` für die ProductDetailPage (ansonsten wird die vorhin erstellte von der `ProductsPage` genutzt)
 
 #### Vorlage
 ```tsx

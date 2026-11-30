@@ -20,39 +20,40 @@ interface Props {
 
 // TODO (Übung 5): 1. Static Site Generation (SSG): Vorberechnung aller 5 Produkt-URLs zur Build-Zeit
 export async function generateStaticParams() {
-  // const products = await fetchProducts("Alle");
-  // return products.map((p) => ({ id: String(p.id) }));
   return [];
 }
 
 // TODO (Übung 5): 2. Dynamische SEO & Open-Graph Metadaten
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const product = await fetchProductById(Number(id));
-
-  if (!product) {
-    return { title: "Produkt nicht gefunden | pixel & bohne" };
-  }
-
-  // TODO: Titel & Open-Graph Metadaten definieren
-  return {
-    title: `${product.emoji} ${product.name} | pixel & bohne`,
-    description: product.description,
-    openGraph: {
-      title: product.name,
-      description: product.description,
-    },
-  };
+  return {};
 }
 
 export default async function ProductDetailPage({ params }: Props) {
   const { id } = await params;
-  const product = await fetchProductById(Number(id));
+  let product = await fetchProductById(Number(id));
 
   // TODO (Übung 5): 4. Ungültige IDs mit notFound() abfangen
-  if (!product) {
-    notFound();
-  }
+    if (!product) {
+        product = {
+            id: 1,
+            name: "Dummy!!!",
+            description: "Lösch mich bitte für die Aufgabe",
+            price: 9.9,
+            category: "Schreibtisch",
+            emoji: "🍺",
+            stock: 1,
+            reviews: [
+                {
+                    id: "rev-1",
+                    productId: 1,
+                    author: "Dummy",
+                    rating: 3,
+                    comment: "Dummy!!!",
+                    date: "11.11.2026",
+                },
+            ],
+        }
+    }
 
   return (
     <Container maxWidth="md" sx={{ py: 6 }}>
