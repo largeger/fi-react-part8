@@ -61,7 +61,7 @@ In den vorigen Modulen wurden die Produkte clientseitig via TanStack Query gelad
 3. Rufe `const products = await fetchProducts("Alle");` direkt im Komponentenkörper ab und rendere die Produkte mit der MUI `ProductCard`.
 4. Erstelle im selben Ordner `loading.tsx` mit passenden MUI `<Skeleton />` Platzhaltern für die Ladezeit der Produkte.
 
-#### Vorlage
+#### Vorlage / Spoiler
 ```tsx
 // app/products/page.tsx
 import { fetchProducts } from "@/src/features/products/api/productsApi";

@@ -19,28 +19,14 @@ export function CategoryFilter() {
 
   return (
     <Box sx={{ mb: 3 }}>
-      {/* TODO (Übung 3): ToggleButtonGroup mit Buttons für Alle, Kaffee, Schreibtisch, Kurioses rendern */}
-      <ToggleButtonGroup
+        <ToggleButtonGroup
         value={currentCategory}
         exclusive
         onChange={handleChange}
         size="small"
         sx={{ flexWrap: "wrap", gap: 1 }}
       >
-        {categories.map((c) => (
-          <ToggleButton
-            key={c}
-            value={c}
-            sx={{
-              borderRadius: "20px !important",
-              px: 2,
-              textTransform: "none",
-              fontWeight: 600,
-            }}
-          >
-            {c}
-          </ToggleButton>
-        ))}
+            {/* TODO (Übung 3): ToggleButtonGroup mit Buttons für Alle, Kaffee, Schreibtisch, Kurioses rendern */}
       </ToggleButtonGroup>
     </Box>
   );
