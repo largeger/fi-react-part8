@@ -30,9 +30,7 @@ export function Navbar() {
           <Button color="inherit" component={Link} href="/products" size="small">
             Shop
           </Button>
-          <Button color="inherit" component={Link} href="/about" size="small">
-            Über uns
-          </Button>
+            {/*TODO: Übung 1 - About verlinken*/}
           <CartBadge />
         </Box>
       </Toolbar>
