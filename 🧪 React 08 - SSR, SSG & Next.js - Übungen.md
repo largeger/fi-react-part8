@@ -26,8 +26,8 @@ Das Projekt *Pixel & Bohne* benötigt eine suchmaschinenoptimierte "Über uns"-S
 #### Aufgaben
 1. Öffne `app/about/page.tsx`.
 2. Exportiere ein statisches `metadata`-Objekt vom Typ `Metadata` mit `title` ("Über uns | pixel & bohne") und passender `description`.
-3. Erstelle die Server Component `AboutPage`, die mit MUI `Container`, `Typography` und `Paper` das Leitmotiv und die drei Säulen (Hardware, Röstkaffee, Next.js Power) darstellt.
-4. Verlinke in der AppBar (`app/layout.tsx`) auf `/about`.
+3. Ergänze die Server Component `AboutPage`, die mit MUI `Container`, `Typography` und `Paper` das Leitmotiv und die drei Säulen (Hardware, Röstkaffee, Next.js Power) darstellt.
+4. Verlinke in der NavBar (`src/shared/components/Navbar.tsx`) auf `/about`.
 
 #### Vorlage
 ```tsx
