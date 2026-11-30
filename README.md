@@ -114,12 +114,3 @@ Die Aufgaben aus `🧪 React 08 - SSR, SSG & Next.js - Übungen.md` verteilen si
 | **SSG & Open Graph Tags** | `app/products/[id]/page.tsx` | `generateStaticParams()` für Pre-Rendering der IDs 1–5 + `generateMetadata()` für Social Previews. |
 | **Server Actions & Revalidation** | `app/actions/productActions.ts` | Serverseitige Mutation via `"use server"` mit `revalidatePath()`. |
 
----
-
-## 🎓 Leitfaden für Trainer (Live-Coding Flow)
-
-1. **Evolution statt Neuentwicklung:** Den Teilnehmern zeigen, dass ihre bekannten Komponenten, Typen und das MUI-Theme aus Teil 06/07 weiterverwendet werden.
-2. **MUI im Next.js App Router:** Erklären, wie `ThemeRegistry.tsx` mit `AppRouterCacheProvider` dafür sorgt, dass MUI-Styles bereits serverseitig in das HTML gestreamt werden.
-3. **Server vs. Client Components:** Zeigen, dass `console.log()` in `app/products/page.tsx` nur auf dem Server läuft und die Daten serverseitig geladen werden, während `ProductCard.tsx` und `CategoryFilter.tsx` als interaktive Client Components fungieren.
-4. **Hydration Mismatch mit Zustand:** Zeigen, warum der Zustand-Warenkorb im Header mit `isMounted` initialisiert werden muss, um Server/Client-Diskrepanzen zu verhindern.
-5. **SSG & SEO:** `npm run build` ausführen und zeigen, wie Next.js alle 5 Produktseiten als reines, suchmaschinenoptimiertes HTML mit Open-Graph-Metadaten vorberechnet.
