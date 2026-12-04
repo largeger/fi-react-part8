@@ -12,14 +12,13 @@ Das Projekt führt die Kaffeerösterei & Dev-Goodies **Pixel & Bohne** aus den v
 ## 🚀 Schnellstart
 
 ```bash
-cd demo-projekte/08
 npm install
 npm run dev
 ```
 
 Die Anwendung startet unter: [http://localhost:3000](http://localhost:3000)
 
-### Production Build & SSG Prüfung
+## Production Build & SSG Prüfung
 ```bash
 npm run build
 npm start
@@ -51,6 +50,7 @@ fi-react-part8/
 │       ├── CategoryFilter.tsx         # [Übung 3] Interaktive Filterleiste mit URL Search Params ("use client")
 │       └── [id]/
 │           ├── page.tsx               # [Übung 5] Dynamische Detailseite mit SSG & Open Graph
+│           ├── loading.tsx            # Streaming Skeleton UI für Produktdetails
 │           ├── AddToCartButton.tsx    # Client Component Button ("+ Warenkorb")
 │           └── ReviewSection.tsx      # Formular für Server-Action-Reviews
 │
@@ -113,4 +113,3 @@ Die Aufgaben aus `🧪 React 08 - SSR, SSG & Next.js - Übungen.md` verteilen si
 | **Hydration-Safe Zustand Cart** | `src/features/cart/components/CartBadge.tsx` | Zustand-Store `useCartStore`, abgesichert gegen Hydration Mismatches (`mounted`-State). |
 | **SSG & Open Graph Tags** | `app/products/[id]/page.tsx` | `generateStaticParams()` für Pre-Rendering der IDs 1–5 + `generateMetadata()` für Social Previews. |
 | **Server Actions & Revalidation** | `app/actions/productActions.ts` | Serverseitige Mutation via `"use server"` mit `revalidatePath()`. |
-
